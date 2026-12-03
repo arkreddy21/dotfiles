@@ -3,6 +3,19 @@ hl.workspace_rule({ workspace = "1", layout = "master" })
 hl.workspace_rule({ workspace = "special:magic", layout = "scrolling" })
 hl.workspace_rule({ workspace = "special:work", layout = "scrolling" })
 
+-- makes a lone window centered
+-- 3840px wide at scale 1: 800px gaps each side leaves a 2240px window
+hl.workspace_rule({
+    workspace = "w[tv1]f[-1] m[DP-1]",
+    gaps_out = { top = 150, right = 601, bottom = 150, left = 600 },
+})
+
+-- hl.window_rule({
+--     match = { workspace = "w[v0] m[DP-1]" },
+--     float = true,
+--     center = true,
+--     size = { "monitor_w*0.50", "monitor_h*0.70" },
+-- })
 ----------------- Window Rules -----------------
 
 -- hl.window_rule({ match = { class = ".*" }, no_blur = true })
@@ -105,6 +118,8 @@ hl.window_rule({
 -- Tearing (check if tearing itself is enabled for immeadiate rule to take effect)
 hl.window_rule({ match = { title = ".*\\.exe" }, immediate = true })
 hl.window_rule({ match = { class = "^(steam_app).*" }, immediate = true })
+hl.window_rule({ match = { class = "^(steam_app).*" }, suppress_event="maximize fullscreen fullscreenoutput" })
+-- hl.window_rule({ match = { class = "^(steam_app).*" }, fullscreen=true })
 
 hl.window_rule({ match = {class = "flameshot"}, no_anim = true, float = true, center = true})
 
@@ -134,3 +149,45 @@ hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true })
 --     blur_popups = true,
 -- })
 
+
+-------------------------------------------------------------------------------
+-- local MONITORS = { ["DP-1"] = true }   -- your monitor name(s)
+-- local W_FRAC, H_FRAC = 0.5, 0.7        -- lone window size as a fraction of the monitor
+-- 
+-- local auto = {}  -- windows this script floated, so it never touches ones you floated yourself
+-- 
+-- local function settle()
+--   for _, ws in ipairs(hl.get_workspaces()) do
+--     local mon = ws.monitor
+--     if mon and MONITORS[mon.name] and not ws.special then
+--       local wins = hl.get_workspace_windows(ws)
+-- 
+--       if #wins == 1 then
+--         local w = wins[1]
+--         if not w.floating and w.fullscreen == 0 then
+--           auto[w.address] = true
+--           local tw = mon.width  / mon.scale * W_FRAC
+--           local th = mon.height / mon.scale * H_FRAC
+--           hl.dispatch(hl.dsp.window.float({ action = "set", window = w }))
+--           hl.dispatch(hl.dsp.window.resize({ x = tw - w.size.x, y = th - w.size.y, window = w }))
+--           hl.dispatch(hl.dsp.window.center({ window = w }))
+--         end
+--       else
+--         for _, w in ipairs(wins) do
+--           if auto[w.address] and w.floating then
+--             auto[w.address] = nil
+--             hl.dispatch(hl.dsp.window.float({ action = "unset", window = w }))
+--           end
+--         end
+--       end
+--     end
+--   end
+-- end
+-- 
+-- hl.on("window.open", settle)
+-- hl.on("window.move_to_workspace", settle)
+-- hl.on("window.close", function(w)
+--   auto[w.address] = nil
+--   -- the closing window may still be counted, so check a moment later
+--   hl.timer(settle, { timeout = 50, type = "oneshot" })
+-- end)

@@ -10,9 +10,10 @@ setopt hist_ignore_all_dups
 setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
+setopt interactive_comments
 # End of lines configured by zsh-newuser-install
 # The following lines were added by compinstall
-zstyle :compinstall filename '/home/arama/.zshrc'
+zstyle :compinstall filename "$HOME/.zshrc"
 # End of lines added by compinstall
 
 #export TERMINAL=kitty
@@ -130,3 +131,8 @@ source ~/.secrets
 ################# Handy commands #############
 # du -sh * | sort -h # Show disk usage of files and directories in cwd
 # binsider
+
+# >>> oh-my-opencode-slim background subagents >>>
+export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
+export OPENCODE_ENABLE_EXA=1
+# <<< oh-my-opencode-slim background subagents <<<

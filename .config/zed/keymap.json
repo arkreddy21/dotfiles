@@ -52,5 +52,10 @@
     "unbind": {
       "ctrl-alt-_": "pane::GoForward"
     }
+  },
+  {
+    "bindings": {
+      "ctrl-k f": "workspace::CloseProject"
+    }
   }
 ]

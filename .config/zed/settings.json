@@ -7,6 +7,20 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "soft_wrap": "none",
+  "proxy": "",
+  "which_key": {
+    "enabled": true
+  },
+  "current_line_highlight": "gutter",
+  "cursor_animation": {
+    "enabled": false
+  },
+  "reveal_if_open": true,
+  "markdown_preview": {
+    "open_markdown_files_in_preview": true,
+    "font_family": "IBM Plex Sans"
+  },
   "restore_on_startup": "launchpad",
   "vim": {
     "use_smartcase_find": true,
@@ -45,6 +59,10 @@
   },
   "cli_default_open_behavior": "existing_window",
   "project_panel": {
+    "hide_root": false,
+    "git_status_indicator": false,
+    "show_diagnostics": "off",
+    "bold_folder_labels": false,
     "button": true,
     "dock": "left",
   },
@@ -52,13 +70,16 @@
     "dock": "left",
   },
   "collaboration_panel": {
-    "button": false,
+    "button": true,
     "dock": "right",
   },
   "remove_trailing_whitespace_on_save": false,
   "disable_ai": true,
   "agent": {
-    "sidebar_side": "right",
+    "button": true,
+    "threads_sidebar": {
+      "position": "right"
+    },
     "dock": "right",
     "single_file_review": true,
     "default_profile": "ask",
@@ -150,7 +171,7 @@
   "buffer_font_family": "Hack Nerd Font",
   "buffer_font_size": 18,
   "theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },

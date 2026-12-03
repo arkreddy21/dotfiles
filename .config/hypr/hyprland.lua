@@ -93,7 +93,7 @@ hl.config({
         disable_hyprland_logo = true,   -- If true disables the random hyprland logo / anime girl background. :(
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         --font_family = "Noto Sans",
-        vrr = 0,                        -- 3: fullscreen with video or games only
+        vrr = 3,                        -- 3: fullscreen with video or games only, 0: disable
         mouse_move_enables_dpms = true, --switch to false to prevent accidental wake up
         key_press_enables_dpms = true,
 
@@ -123,8 +123,8 @@ hl.config({
 ----- Inputs and Devices -----
 hl.config({
     input = {
-        kb_layout = "custom",
-        kb_variant = "ralt_super",   -- other layout+variants: us + altgr-intl,  eu
+        kb_layout = "us",  -- possible layout+variants: us + altgr-intl, custom + ralt_super, 
+        kb_variant = "altgr-intl",
         kb_options = "caps:swapescape,rupeesign:4",
         follow_mouse = 1,
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
@@ -158,18 +158,18 @@ hl.gesture({ fingers = 3, direction = "pinch", action = "cursorZoom", mode = "li
 
 hl.config({
     dwindle = {
-        preserve_split = true,
+        preserve_split = true,  -- togglesplit bind won't work when set to false
         smart_split = false,
-        smart_resizing = false,
+        smart_resizing = true,
     },
     master = {
         mfact = 0.6
     },
     scrolling = {
-        column_width = 0.6,
+        column_width = 0.5,
         focus_fit_method = 1,
         follow_focus = true,
-        follow_min_visible = 0
+        follow_min_visible = 1
     },
 })
 
@@ -194,29 +194,29 @@ hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 0.5, bezier = "me
 
 -- Plugin: Overview
 -- https://github.com/sandwichfarm/hyprexpo
-hl.config({
-    plugin = {
-        hyprexpo = {
-            columns = 3,
-            gaps_in = 12,
-            gaps_out = 12,
-            bg_col = surface,
-            tile_rounding = 6,
-            workspace_method = "eDP-1 first 1, first 11", -- [center/first] [workspace] e.g. first 1 or center m+1
-            border_color_focus = primary,
-            border_color_hover = secondary,
-            label_text_mode = "id",
-            label_bg_shape = "rounded",
-            label_color_default = text,
-            label_color_focus = primary,
-            label_color_hover = secondary,
-            drag_drop_proxy_color = surfacea,
-            drag_drop_proxy_active_color = surfacea
-        }
-    },
-})
-hl.bind("SUPER + grave", function() hl.plugin.hyprexpo.expo("toggle") end)
-hl.plugin.hyprexpo.gesture({fingers = 4, direction = "vertical", action = "expo"})
+-- hl.config({
+--     plugin = {
+--         hyprexpo = {
+--             columns = 3,
+--             gaps_in = 12,
+--             gaps_out = 12,
+--             bg_col = surface,
+--             tile_rounding = 6,
+--             workspace_method = "eDP-1 first 1, first 11", -- [center/first] [workspace] e.g. first 1 or center m+1
+--             border_color_focus = primary,
+--             border_color_hover = secondary,
+--             label_text_mode = "id",
+--             label_bg_shape = "rounded",
+--             label_color_default = text,
+--             label_color_focus = primary,
+--             label_color_hover = secondary,
+--             drag_drop_proxy_color = surfacea,
+--             drag_drop_proxy_active_color = surfacea
+--         }
+--     },
+-- })
+-- hl.bind("SUPER + grave", function() hl.plugin.hyprexpo.expo("toggle") end)
+-- hl.plugin.hyprexpo.gesture({fingers = 4, direction = "vertical", action = "expo"})
 
 -- Required for permission rules to apply (disabled by default)
 -- hl.config({

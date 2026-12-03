@@ -8,7 +8,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/pam_kwallet_init")
     hl.exec_cmd("noctalia")
     hl.exec_cmd("hyprpm reload")
-    hl.exec_cmd("hyprctl setcursor Breeze_Light 24")
+    -- hl.exec_cmd("hyprctl setcursor Breeze_Light 24")
 end)
 
 hl.on("hyprland.shutdown", function()

@@ -13,71 +13,100 @@ local menu = ipc .. "panel-toggle launcher"
 ----------------------------------------------------------------------------------
 -- ##! Actions
 
--- hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
---hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("wlogout -p layer-shell"))
+local function toggle_monitor(name)
+  return function()
+    if hl.get_monitor(name) ~= nil then
+      hl.monitor({ output = name, disabled = true })
+    else
+      hl.monitor({ output = name, disabled = false })
+    end
+  end
+end
+
+hl.bind(mainMod .. " + ALT + M", toggle_monitor("eDP-1"), {locked = true, desc = "toggle internal monitor on/off"})
+
+hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("loginctl lock-session"), { desc = "lock screen" })
+hl.bind(mainMod .. " + SHIFT + escape", hl.dsp.exec_cmd("systemctl suspend"), { locked = true, desc = "suspend" })
+hl.bind(mainMod .. " + ALT + delete", hl.dsp.exec_cmd("poweroff"), { desc = "poweroff" })
+hl.bind(mainMod .. " + ALT + escape", hl.dsp.exit(), { desc = "exit hyprland" })
+hl.bind(mainMod .. " + CTRL + SHIFT + escape", hl.dsp.exec_cmd("hyprctl reload"), { locked = true })
+
+hl.bind(mainMod .. " + ALT + insert", hl.dsp.exec_cmd(ipc .. "panel-open session"))
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(ipc .. "bar-toggle"))
-hl.bind(mainMod .. " + ALT + Delete", hl.dsp.exec_cmd(ipc .. "panel-open session"))
-hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc.."window-switcher"))
 
-hl.bind(mainMod .. " + X", hl.dsp.window.close(), {desc = "close active window"})
-hl.bind(mainMod .. " + ALT + X", hl.dsp.window.kill(), {desc = "kill active window"})
-hl.bind(mainMod .. " + ALT + M", hl.dsp.exit(), {desc = "exit hyprland"})
+hl.bind(mainMod .. " + X", hl.dsp.window.close(), { desc = "close active window" })
+hl.bind(mainMod .. " + ALT + X", hl.dsp.window.kill(), { desc = "kill active window" })
 
-hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("loginctl lock-session"), {desc = "lock screen"})
-hl.bind("SUPER + ALT + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"), { locked = true, desc = "suspend" })
-
-hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record start"))                    -- copilot key
-hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record stop"), { release = true }) -- copilot key
--- hl.bind("SUPER + P", hl.dsp.exec_cmd([[kitty --class hyprmoncfg -e 'hyprmoncfg']]))             -- also opens with display fn key (f9)
+-- hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record start"))                    -- copilot key
+-- hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record stop"), { release = true }) -- copilot key
 -- Color picker
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))                                  -- Pick color (Hex) >> clipboard
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a")) -- Pick color (Hex) >> clipboard
 
--- Screenshot edit
-hl.bind("SUPER + SHIFT + ALT + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | swappy -f -]])) -- Screen snip >> edit
 -- OCR
-hl.bind("CTRL + SHIFT + Print",
-    hl.dsp.exec_cmd(
-        [[grim -g "$(slurp $SLURP_ARGS)" "tmp.png" && tesseract -l eng "tmp.png" - | wl-copy && rm "tmp.png"]])) -- Screen snip to text >> clipboard
+hl.bind(
+	"CTRL + SHIFT + Print",
+	hl.dsp.exec_cmd(
+		[[grim -g "$(slurp $SLURP_ARGS)" "tmp.png" && tesseract -l eng "tmp.png" - | wl-copy && rm "tmp.png"]]
+	)
+) -- Screen snip to text >> clipboard
 
 -- Recording stuff
-hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh --fullscreen-sound"), { desc = "Record screen (with sound)" })
-hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh --fullscreen"),      { desc = "Record screen (no sound)" })
-hl.bind(mainMod .. " + SHIFT + CTRL + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh"),           { desc = "Record region (no sound)" })
+hl.bind(
+	mainMod .. " + ALT + R",
+	hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh --fullscreen-sound"),
+	{ desc = "Record screen (with sound)" }
+)
+hl.bind(
+	mainMod .. " + CTRL + R",
+	hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh --fullscreen"),
+	{ desc = "Record screen (no sound)" }
+)
+hl.bind(
+	mainMod .. " + SHIFT + CTRL + R",
+	hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh"),
+	{ desc = "Record region (no sound)" }
+)
 -- Screenshots
--- hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region"))
-hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"), {desc = "screenshot a region"})
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"),                {desc = "screenshot a region to clipboard only"})
-hl.bind("SUPER + Print", hl.dsp.exec_cmd("hyprshot -m window"),                                {desc = "screenshot a window"})
-hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only"),        {desc = "screenshot a window to clipboard only"})
-hl.bind("ALT + Print", hl.dsp.exec_cmd("hyprshot -m output -m eDP-1"),                         {desc = "screenshot entire screen"})
-hl.bind("ALT + CTRL + Print", hl.dsp.exec_cmd("hyprshot -m output -m eDP-1 --clipboard-only"), {desc = "screenshot entire screen to clipboard only"})
+hl.bind("Print", hl.dsp.exec_cmd(ipc .. "screenshot-region"), { desc = "screenshot a region" })
+hl.bind("SUPER + Print", hl.dsp.exec_cmd(ipc .. "screenshot-window"), { desc = "screenshot a window" })
+hl.bind("ALT + Print", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"), { desc = "screenshot entire screen" })
 
-hl.bind(mainMod .. " + F10", hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }), {desc = "OBS Studio: start/stop Recording"})
+hl.bind(
+	mainMod .. " + F10",
+	hl.dsp.pass({ window = "class:^(com\\.obsproject\\.Studio)$" }),
+	{ desc = "OBS Studio: start/stop Recording" }
+)
 
 ----------------------------------------------------------------------
 -- ##! Apps
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu)) -- Launch App Menu
 
-hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("systemsettings"), {desc = "open KDE settings"})
-hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(taskmanager), {desc = "open task manager"})
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), {desc = "open file manager"})
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(browser), {desc = "launch web browser"})
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian"), {desc = "launch obsidian"})
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal), {desc = "launch terminal: kitty"})
-hl.bind(mainMod .. " + Equal", hl.dsp.exec_cmd("speedcrunch"), {desc = "launch calculator: speedcrunch"})
-hl.bind(mainMod .. " + backslash", hl.dsp.exec_cmd("zeditor"), {desc = "launch zed editor"})
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("systemsettings"), { desc = "open KDE settings" })
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(taskmanager), { desc = "open task manager" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { desc = "open file manager" })
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(browser), { desc = "launch web browser" })
+hl.bind(mainMod .. " + ALT + Z", hl.dsp.exec_cmd("zotero"), { desc = "launch zotero" })
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("xdg-open 'obsidian://open?vault=mycelium'"), { desc = "launch obsidian" })
+hl.bind(
+	mainMod .. " + ALT + O",
+	hl.dsp.exec_cmd("xdg-open 'obsidian://open?vault=thesis-md'"),
+	{ desc = "launch obsidian" }
+)
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal), { desc = "launch terminal: kitty" })
+hl.bind(mainMod .. " + Equal", hl.dsp.exec_cmd("speedcrunch"), { desc = "launch calculator: speedcrunch" })
+hl.bind(mainMod .. " + backslash", hl.dsp.exec_cmd("zeditor"), { desc = "launch zed editor" })
 
--- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t")) -- Notification panel
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center notifications")) -- Notification panel
 
 -- Clipboard manager - clipse / noctalia
 --hl.bind(mainMod .. " + V", hl.dsp.exec_cmd([[kitty --class clipse -e 'clipse']]))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. " panel-toggle clipboard"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 
 -- character selector
 -- hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofimoji"))
 hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd("plasma-emojier"))
-
+-- hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd(ipc .. " panel-toggle liamwh/emoji-picker:desktop"))
 
 --------------------------------------------------------------------------------
 -- Window management
@@ -99,46 +128,59 @@ hl.bind(mainMod .. " + ALT + G", hl.dsp.group.prev())
 
 --#/# bind = SUPER + ←/↑/→/↓,, -- Focus in direction
 for i = 1, 4 do
-    local arrowkey = { "Left", "Right", "Up", "Down" }
-    local vimkey = { "h", "l", "k", "j"}
-    local focusdir = { "l", "r", "u", "d" }
-    hl.bind(mainMod .. " + " .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }))
-    hl.bind(mainMod .. " + " .. vimkey[i],   hl.dsp.focus({ direction = focusdir[i] }))
-    hl.bind(mainMod .. " + SHIFT + " .. arrowkey[i], hl.dsp.window.swap({ direction = focusdir[i] }))
-    hl.bind(mainMod .. " + SHIFT + " .. vimkey[i],   hl.dsp.window.swap({ direction = focusdir[i] }))
+	local arrowkey = { "Left", "Right", "Up", "Down" }
+	local vimkey = { "h", "l", "k", "j" }
+	local focusdir = { "l", "r", "u", "d" }
+	hl.bind(mainMod .. " + " .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }))
+	hl.bind(mainMod .. " + " .. vimkey[i], hl.dsp.focus({ direction = focusdir[i] }))
+	hl.bind(mainMod .. " + SHIFT + " .. arrowkey[i], hl.dsp.window.move({ direction = focusdir[i] }))
+	hl.bind(mainMod .. " + SHIFT + " .. vimkey[i], hl.dsp.window.move({ direction = focusdir[i] }))
+	hl.bind(mainMod .. " + ALT + " .. arrowkey[i], hl.dsp.window.swap({ direction = focusdir[i] }))
+	hl.bind(mainMod .. " + ALT + " .. vimkey[i], hl.dsp.window.swap({ direction = focusdir[i] }))
 end
 
 -- Layout-safe split resize
 local function resize_split(delta)
-    local win = hl.get_active_window()
-    if not win then return end
-    local layout = win.workspace.tiled_layout
+	local win = hl.get_active_window()
+	if not win then
+		return
+	end
+	local layout = win.workspace.tiled_layout
 
-    if layout == "master" then
-        hl.dispatch(hl.dsp.layout("mfact " .. delta))
-    elseif layout == "dwindle" then
-        hl.dispatch(hl.dsp.layout("splitratio " .. delta))
-    elseif layout == "scrolling" then
-        hl.dispatch(hl.dsp.layout("colresize " .. delta))
+	if layout == "master" then
+		hl.dispatch(hl.dsp.layout("mfact " .. delta))
+	elseif layout == "dwindle" then
+		hl.dispatch(hl.dsp.layout("splitratio " .. delta))
+	elseif layout == "scrolling" then
+		hl.dispatch(hl.dsp.layout("colresize " .. delta))
+	end
+end
+hl.bind(mainMod .. " + Semicolon", function()
+	resize_split("-0.1")
+end, { repeating = true })
+hl.bind(mainMod .. " + Apostrophe", function()
+	resize_split("+0.1")
+end, { repeating = true })
+
+---@param bind_table table<HL.LayoutNamespace, HL.Dispatcher>
+---@return fun()
+local function layout_bind(bind_table)
+    return function ()
+        local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+        if not workspace then return end
+        local layout = workspace.tiled_layout
+
+        if bind_table[layout] then
+            hl.dispatch(bind_table[layout])
+        end
     end
 end
-hl.bind(mainMod .. " + Semicolon", function() resize_split("-0.1") end, { repeating = true })
-hl.bind(mainMod .. " + Apostrophe", function() resize_split("+0.1") end, { repeating = true })
 
--- Layout-safe toggle split / swap with master
-local function toggle_split()
-    local win = hl.get_active_window()
-    if not win then return end
-    local layout = win.workspace.tiled_layout
-    if layout == "master" then
-        hl.dispatch(hl.dsp.layout("swapwithmaster"))
-    elseif layout == "dwindle" then
-        hl.dispatch(hl.dsp.layout("togglesplit"))
-    elseif layout == "scrolling" then
-        hl.dispatch(hl.dsp.layout("consume_or_expel prev"))
-    end
-end
-hl.bind(mainMod .. " + B", toggle_split)
+hl.bind(mainMod .. " + B", layout_bind({
+    scrolling = hl.dsp.layout("consume_or_expel prev"),
+    dwindle   = hl.dsp.layout("togglesplit"),
+    master    = hl.dsp.layout("swapwithmaster"),
+}))
 
 ---------------------------------------------------------------------------------
 -- Workspace management
@@ -153,13 +195,23 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:wor
 hl.bind(mainMod .. " + CTRL + SHIFT + W", hl.dsp.window.move({ workspace = "special:work", follow = false }))
 
 -- Switch workspaces, move windows
+-- mainMod + ` toggles the keybinds to control 1-10 or 11-20 workspaces
+local offset = 0
+hl.bind(mainMod .. " + grave", function()
+	offset = (offset == 0) and 10 or 0
+end, { description = "Toggle workspace set (1-10 / 11-20)" })
+
 for i = 1, 10 do
-    hl.bind(mainMod .. "+" .. (i % 10), hl.dsp.focus({ workspace = i }), { description = "Workspace: Focus " .. i })
-    hl.bind(mainMod .. " + ALT + " .. (i % 10), hl.dsp.focus({ workspace = i + 10 }))
-    hl.bind(mainMod .. " + SHIFT + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = true }))
-    hl.bind(mainMod .. " + SHIFT + ALT + " .. (i % 10), hl.dsp.window.move({ workspace = i + 10, follow = true }))
-    hl.bind(mainMod .. " + CTRL + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
-    hl.bind(mainMod .. " + CTRL + ALT + " .. (i % 10), hl.dsp.window.move({ workspace = i + 10, follow = false }))
+	local key = i % 10
+	hl.bind(mainMod .. " + " .. key, function()
+		hl.dispatch(hl.dsp.focus({ workspace = i + offset }))
+	end, { description = "Workspace: Focus " .. i })
+	hl.bind(mainMod .. " + SHIFT + " .. key, function()
+		hl.dispatch(hl.dsp.window.move({ workspace = i + offset, follow = true }))
+	end)
+	hl.bind(mainMod .. " + CTRL + " .. key, function()
+		hl.dispatch(hl.dsp.window.move({ workspace = i + offset, follow = false }))
+	end)
 end
 
 --/# bind = Super, Page_↑/↓,, # Workspace: focus left/right
@@ -184,62 +236,112 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { lo
 
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true })
 -- hl.bind("XF86AudioPause", hl.dsp.exec_cmd(ipc .. "media toggle"), { locked = true })
--- hl.bind("XF86AudioNext", hl.dsp.exec_cmd(ipc .. "media next"), { locked = true })
--- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(ipc .. "media previous"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd(ipc .. "media next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(ipc .. "media previous"), { locked = true })
 
----------------------------------------------
---- Old and unnecessary
-
--- --- auto open apps on a single bind
--- hl.bind("SUPER + w", hl.dsp.exec_cmd(browser, { workspace = "1 silent" }))
--- hl.bind("SUPER + w", hl.dsp.exec_cmd(fileManager, { workspace = "2 silent" }))
--- hl.bind("SUPER + w", hl.dsp.exec_cmd("zeditor", { workspace = "3 silent" }))
--- hl.bind("SUPER + w", hl.dsp.exec_cmd(terminal, { workspace = "9 silent" }))
--- hl.bind("SUPER + w", hl.dsp.exec_cmd("obsidian", { workspace = "10 silent" }))
--- hl.bind("SUPER + c", hl.dsp.dpms({ action = "toggle", monitor = "eDP-1" }), { locked = true })
-
--- ############ SUBMAP - App Launcher ##############
--- hl.bind(mainMod .. " + O", hl.dsp.submap("apps"))
--- hl.define_submap("apps", "reset", function()
---   hl.bind("O", hl.dsp.exec_cmd("obsidian"))
---   hl.bind("K", hl.dsp.exec_cmd("kitty"))
---   hl.bind("escape", hl.dsp.submap("reset"))
--- end)
-
--- Brightness (600 = 5% in hp laptop).
--- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -2")) -- brightnessctl set 600-
--- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("swayosd-client --brightness +2")) -- brightnessctl set +600
--- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("$ipc brightness increase"), { repeating = true, locked = true })
--- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("$ipc brightness decrease"), { repeating = true, locked = true })
-
--- ## Fixes brightness keypresses firing twice
--- Brightness Up
--- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd([[flock -n /tmp/swayosd_brightness.lock -c 'swayosd-client --brightness +5 && sleep 0.1']]))
--- Brightness Down
--- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd([[flock -n /tmp/swayosd_brightness.lock -c 'swayosd-client --brightness -5 && sleep 0.1']]))
-
--- Audio stuff
--- hl.bind(mainMod .. " + XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
--- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume 5"), { repeating = true, locked = true }) -- wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+
--- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume -5"), { repeating = true, locked = true }) -- wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-
--- hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"), { locked = true }) -- wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+-- NUPHY keyboard specific
+hl.bind("XF86LaunchA", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind("SUPER + space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+hl.bind("XF86VoiceCommand", hl.dsp.exec_cmd(ipc .. "mic-mute"), { locked = true })
+hl.bind("XF86DoNotDisturb", hl.dsp.exec_cmd(ipc .. "notification-dnd-toggle"), { locked = true })
 
 
--- ###### Extra binds ############################################
--- hl.bind("CTRL + SUPER + SHIFT + Right", hl.dsp.window.move({ workspace = "r+1", follow = true }))
--- hl.bind("CTRL + SUPER + SHIFT + Left", hl.dsp.window.move({ workspace = "r-1", follow = true }))
--- hl.bind("CTRL + SUPER + BracketLeft", hl.dsp.focus({ workspace = "r-1" }))
--- hl.bind("CTRL + SUPER + BracketRight", hl.dsp.focus({ workspace = "r+1" }))
+--- PLUGINS ---
+-- hl.plugin.load("/usr/lib/gloview.so")
 
---/# bind = Super+Shift, Scroll ↑/↓,, # Window: move to workspace left/right
--- hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "r-1", follow = true }))
--- hl.bind("SUPER + SHIFT + mouse_up", hl.dsp.window.move({ workspace = "r+1", follow = true }))
--- hl.bind("SUPER + ALT + mouse_down", hl.dsp.window.move({ workspace = "r-1", follow = true }))
--- hl.bind("SUPER + ALT + mouse_up", hl.dsp.window.move({ workspace = "r+1", follow = true }))
-
--- Scroll through existing workspaces with mainMod + scroll
--- hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
--- hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-
--- hl.bind(mainMod .. " + Z", hl.dsp.workspace.toggle_special("z"))
--- hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.window.move({ workspace = "special:z", follow = true }))
+-- function is_plugin_loaded(name)
+--     for _,v in pairs(hl.get_loaded_plugins()) do
+--         if v.name == name then return true end
+--     end
+--     return false
+-- end
+-- if is_plugin_loaded("GloView") then
+--     hl.bind("SUPER + TAB", hl.plugin.gloview.toggle)
+--     hl.bind("SUPER + SHIFT + TAB", hl.plugin.gloview.desktop)
+--     hl.bind("SUPER + CTRL + TAB", hl.plugin.gloview.allworkspaces)
+--
+--     hl.bind("SUPER + bracketright", hl.plugin.gloview.next)
+--     hl.bind("SUPER + bracketleft", hl.plugin.gloview.prev)
+--
+--     hl.config({
+--         plugin = {
+--             gloview = {
+--                 layout         = "natural",
+--                 gap            = 34,
+--                 padding        = 80,
+--                 padding_top    = 40,
+--                 padding_bottom = 70,
+--                 max_scale      = 1.0,
+--                 preview_filter = "box4",
+--                 duration       = 200,
+--                 preview_round  = 12,
+--                 blur           = 1,
+--
+--                 switch_animation = 1,
+--                 switch_duration  = 260,
+--                 move_animation   = 1,
+--                 move_duration    = 240,
+--
+--                 anchor           = "top",
+--                 strip_offset     = 0,
+--                 strip_height     = 150,
+--                 strip_margin     = 22,
+--                 strip_gap        = 18,
+--                 strip_card_round = 10,
+--
+--                 focus_follows_mouse       = 1,
+--                 scroll_switches_workspace = 1,
+--                 passthrough_keys          = 1,
+--                 exit_on_click             = 1,
+--                 exit_on_switch            = 0,
+--
+--                 key_close     = "capslock",
+--                 key_next_workspace = "tab",
+--                 key_prev_workspace = "shift+tab",
+--                 key_activate  = "enter",
+--                 key_close_window = "d",
+--                 key_left      = "left",
+--                 key_right     = "right",
+--                 key_up        = "up",
+--                 key_down      = "down",
+--                 key_desktop   = "shift",
+--                 key_all_workspaces = "a",
+--                 key_workspace = "1,2,3,4,5,6,7,8,9,0",
+--
+--                 show_all_workspaces     = 0,
+--                 show_empty              = 1,
+--                 dynamic_workspaces      = 1,
+--                 autodelete_empty        = 1,
+--                 show_workspace_labels   = 1,
+--                 show_window_labels      = 1,
+--                 show_special            = 1,
+--                 strip_all_card          = 1,
+--                 drag_to_swap            = 1,
+--                 switch_on_drop          = 0,
+--                 switch_on_new_workspace = 1,
+--
+--                 hide_top_layers     = 0,
+--                 hide_overlay_layers = 0,
+--                 above_namespaces    = "",
+--                 debug_logs = 0,
+--
+--                 select_border_size  = 3,
+--                 select_border       = 0xf066ccff,
+--                 close_button_color  = 0xe6e23b3b,
+--                 backdrop_color      = 0x73070a10,
+--                 strip_band_color    = 0x24ffffff,
+--                 strip_card_color    = 0x3a0e131c,
+--                 strip_active_color  = 0x4d1c2c44,
+--                 strip_active_border = 0xf0ffffff,
+--                 strip_hover_border  = 0x80ffffff,
+--                 strip_active_border_size = 2,
+--                 strip_hover_border_size  = 2,
+--                 strip_plus_color    = 0xd0eef4ff,
+--                 preview_bg          = 0xff14181f,
+--                 shadow_color        = 0x70000000,
+--                 hover_border        = 0xf0ffffff,
+--                 hover_border_size   = 3,
+--             },
+--         },
+--     })
+-- end

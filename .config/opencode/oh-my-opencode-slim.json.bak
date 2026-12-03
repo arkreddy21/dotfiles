@@ -1,0 +1,154 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "upb-gpt-models",
+  "presets": {
+    "openai": {
+      "orchestrator": {
+        "model": "openai/gpt-6-sol",
+        "variant": "high",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
+      },
+      "oracle": {
+        "model": "openai/gpt-6-astra",
+        "variant": "high",
+        "skills": [
+          "simplify"
+        ],
+        "mcps": []
+      },
+      "librarian": {
+        "model": "openai/gpt-6-luna",
+        "variant": "low",
+        "skills": [],
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ]
+      },
+      "explorer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "low",
+        "skills": [],
+        "mcps": []
+      },
+      "designer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "medium",
+        "skills": [],
+        "mcps": []
+      },
+      "fixer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3",
+        "variant": "thinking",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
+      },
+      "oracle": {
+        "model": "opencode-go/qwen3.7-max",
+        "variant": "max",
+        "skills": [
+          "simplify"
+        ],
+        "mcps": []
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      },
+      "librarian": {
+        "model": "opencode-go/deepseek-v4-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ]
+      },
+      "designer": {
+        "model": "opencode-go/kimi-k2.7-code",
+        "skills": [],
+        "mcps": []
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4-flash",
+        "variant": "high",
+        "skills": [],
+        "mcps": []
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.5",
+        "skills": [],
+        "mcps": []
+      }
+    },
+    "upb-gpt-models": {
+      "orchestrator": {
+        "model": "upb/openai.gpt-6.1-sol",
+        "variant": "high"
+      },
+      "oracle": {
+        "model": "upb/openai.gpt-6-astra",
+        "variant": "high"
+      },
+      "librarian": {
+        "model": "upb/openai.gpt-6-luna",
+        "variant": "low"
+      },
+      "explorer": {
+        "model": "upb/openai.gpt-6-luna",
+        "variant": "low"
+      },
+      "designer": {
+        "model": "upb/openai.gpt-6-luna",
+        "variant": "medium"
+      },
+      "fixer": {
+        "model": "upb/openai.gpt-6.1-sol",
+        "variant": "low"
+      }
+    },
+    "upb-claude-models": {
+      "orchestrator": {
+        "model": "upb/anthropic.claude-opus-5-5",
+        "variant": "medium"
+      },
+      "explorer": {
+        "model": "upb/anthropic.claude-haiku-5-5",
+        "variant": "low"
+      },
+      "oracle": {
+        "model": "upb/anthropic.claude-opus-5-5",
+        "variant": "high"
+      },
+      "designer": {
+        "model": "upb/anthropic.claude-sonnet-5-5",
+        "variant": "medium"
+      },
+      "fixer": {
+        "model": "upb/anthropic.claude-sonnet-5-5",
+        "variant": "medium"
+      }
+    }
+  }
+}

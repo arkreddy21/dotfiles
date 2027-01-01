@@ -9,6 +9,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
     hl.exec_cmd("hyprpm reload")
     -- hl.exec_cmd("hyprctl setcursor Breeze_Light 24")
+
+    -- Other apps that could be autostarted
+    -- openwhispr, seafile, blip
 end)
 
 hl.on("hyprland.shutdown", function()

@@ -38,6 +38,7 @@ hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(ipc .. "bar-toggle"))
 hl.bind(mainMod .. " + X", hl.dsp.window.close(), { desc = "close active window" })
 hl.bind(mainMod .. " + ALT + X", hl.dsp.window.kill(), { desc = "kill active window" })
 
+hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("dbus-send --session --type=method_call --dest=com.openwhispr.App /com/openwhispr/App com.openwhispr.App.Toggle"))                    -- copilot key
 -- hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record start"))                    -- copilot key
 -- hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("voxtype record stop"), { release = true }) -- copilot key
 -- Color picker
@@ -230,6 +231,7 @@ hl.bind(mainMod .. " + CTRL + Page_Up", hl.dsp.window.move({ workspace = "r-1", 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"), { locked = true })
+hl.bind(mainMod .. "+ XF86AudioMute", hl.dsp.exec_cmd(ipc .. "mic-mute"), { locked = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ipc .. "mic-mute"), { locked = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"), { locked = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { locked = true })
@@ -240,9 +242,10 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd(ipc .. "media next"), { locked = true }
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(ipc .. "media previous"), { locked = true })
 
 -- NUPHY keyboard specific
-hl.bind("XF86LaunchA", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind("XF86LaunchA", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center")) -- F3
+-- F4 hardcoded to run super + space. reconfig in nuphy.io?
 hl.bind("SUPER + space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind("XF86VoiceCommand", hl.dsp.exec_cmd(ipc .. "mic-mute"), { locked = true })
+hl.bind("XF86VoiceCommand", hl.dsp.exec_cmd("dbus-send --session --type=method_call --dest=com.openwhispr.App /com/openwhispr/App com.openwhispr.App.Toggle"))  -- F5
 hl.bind("XF86DoNotDisturb", hl.dsp.exec_cmd(ipc .. "notification-dnd-toggle"), { locked = true })
 
 

@@ -229,3 +229,4 @@ hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 0.5, bezier = "me
 --     type = "plugin",
 --     mode = "allow",
 -- })
+pcall(dofile, "/home/arama/.config/hypr/openwhispr-binds.lua")

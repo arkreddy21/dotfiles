@@ -123,6 +123,22 @@ zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
+
+# Obsidian sync shortcut
+msync() {
+    cd ~/Obsidian/mycelium || return 1
+    git add . || return 1
+
+    if ! git diff --cached --quiet; then
+        git commit -m "linux" || return 1
+    fi
+
+    git pull && git push
+}
+
+# Job agent shortcut
+alias pinout='cd /home/arama/Documents/jobsearch/job-agent && node server.mjs'
+
 #-----------------------------
 
 source ~/.secrets
